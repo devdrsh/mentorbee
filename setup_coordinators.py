@@ -80,12 +80,7 @@ def setup():
         pwd_hash = get_password_hash(coord["password"])
         
         if existing:
-            existing.name = coord["name"]
-            existing.password_hash = pwd_hash
-            existing.role = coord["role"]
-            existing.assigned_classes = coord["assigned_classes"]
-            existing.is_active = True
-            print(f"[UPDATED] {coord['name']} ({coord['email']}) -> Classes: {coord['assigned_classes']}")
+            print(f"[PRESERVED] {existing.name} ({existing.email}) -> Existing account & password kept unchanged")
         else:
             new_user = AdminUser(
                 name=coord["name"],
